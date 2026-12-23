@@ -1,0 +1,11 @@
+*
+!pyproject.toml
+!uv.lock
+!app/
+!app/**/*.py
+!configs/
+!configs/*.yaml
+**/__pycache__
+**/.env*
+**/*.key
+**/*.pem
