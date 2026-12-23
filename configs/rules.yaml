@@ -1,0 +1,5 @@
+version: "ksdd2-v1"
+max_rechecks: 2
+max_escape: 0.05
+max_error: 0.05
+conflict_gap: 0.4
