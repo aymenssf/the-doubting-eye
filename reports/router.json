@@ -1,0 +1,27 @@
+{
+  "model": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "cal": {
+    "n": 466,
+    "seconds": 20.39208479100489,
+    "actions": {
+      "stop": 422,
+      "zoom": 44,
+      "flip": 0
+    },
+    "reviews": 465,
+    "miss": 0,
+    "wrong": 0
+  },
+  "val": {
+    "n": 373,
+    "seconds": 16.57999374999781,
+    "actions": {
+      "stop": 320,
+      "zoom": 53,
+      "flip": 0
+    },
+    "reviews": 371,
+    "miss": 0,
+    "wrong": 0
+  }
+}

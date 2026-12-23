@@ -1,0 +1,100 @@
+{
+  "validation": {
+    "fixed": {
+      "review": 28,
+      "miss": 4,
+      "false_reject": 6
+    },
+    "raw": {
+      "review": 0,
+      "miss": 4,
+      "false_reject": 18
+    },
+    "margin": {
+      "review": 28,
+      "miss": 4,
+      "false_reject": 9
+    },
+    "patch distance": {
+      "review": 28,
+      "miss": 2,
+      "false_reject": 17
+    },
+    "ensemble spread": {
+      "review": 28,
+      "miss": 3,
+      "false_reject": 15
+    },
+    "MC dropout": {
+      "review": 28,
+      "miss": 2,
+      "false_reject": 14
+    },
+    "disagreement": {
+      "review": 28,
+      "miss": 4,
+      "false_reject": 6
+    },
+    "learned risk": {
+      "review": 28,
+      "miss": 4,
+      "false_reject": 9
+    },
+    "conformal": {
+      "review": 10,
+      "miss": 4,
+      "false_reject": 15
+    },
+    "Qwen ranking": {
+      "review": 28,
+      "miss": 4,
+      "false_reject": 4
+    }
+  },
+  "conformal_q": 0.6321700215339661,
+  "set_coverage": 0.9490616621983914,
+  "active": [
+    {
+      "initial": 0.6864420225030705,
+      "random": 0.6993661595589584,
+      "uncertainty": 0.6792572847947556,
+      "disagreement": 0.6380551078024501,
+      "diversity": 0.6906637788226808
+    },
+    {
+      "initial": 0.6191266163757545,
+      "random": 0.6049782702198625,
+      "uncertainty": 0.6984652532399007,
+      "disagreement": 0.6973207441954878,
+      "diversity": 0.7102431825845192
+    },
+    {
+      "initial": 0.5844634691454003,
+      "random": 0.6882819880531752,
+      "uncertainty": 0.741061323006476,
+      "disagreement": 0.6932541074218426,
+      "diversity": 0.7241053117255571
+    },
+    {
+      "initial": 0.6138640359127221,
+      "random": 0.6322598230542917,
+      "uncertainty": 0.757469832978666,
+      "disagreement": 0.6930555307684045,
+      "diversity": 0.7135578597416155
+    },
+    {
+      "initial": 0.7015341945208915,
+      "random": 0.6908521736310158,
+      "uncertainty": 0.7717201497593251,
+      "disagreement": 0.7458318246572491,
+      "diversity": 0.754216103843496
+    }
+  ],
+  "mean_ap": {
+    "initial": 0.6410860676915677,
+    "random": 0.6631476829034607,
+    "uncertainty": 0.7295947687558246,
+    "disagreement": 0.6935034629690868,
+    "diversity": 0.7185572473435737
+  }
+}

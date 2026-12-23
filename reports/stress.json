@@ -1,0 +1,90 @@
+{
+  "Clean": {
+    "n": 80,
+    "positive": 40,
+    "ap": 0.9553749235499744,
+    "miss": 4,
+    "review": 7,
+    "false_reject": 3,
+    "shift": 6,
+    "guarded_miss": 3,
+    "guarded_review": 13
+  },
+  "Focus": {
+    "n": 80,
+    "positive": 40,
+    "ap": 0.6994739339697476,
+    "miss": 33,
+    "review": 1,
+    "false_reject": 0,
+    "shift": 80,
+    "guarded_miss": 0,
+    "guarded_review": 80
+  },
+  "Motion": {
+    "n": 80,
+    "positive": 40,
+    "ap": 0.7742934024828853,
+    "miss": 31,
+    "review": 4,
+    "false_reject": 0,
+    "shift": 80,
+    "guarded_miss": 0,
+    "guarded_review": 80
+  },
+  "Lighting": {
+    "n": 80,
+    "positive": 40,
+    "ap": 0.5846033295303255,
+    "miss": 40,
+    "review": 0,
+    "false_reject": 0,
+    "shift": 80,
+    "guarded_miss": 0,
+    "guarded_review": 80
+  },
+  "Noise": {
+    "n": 80,
+    "positive": 40,
+    "ap": 0.831230238822264,
+    "miss": 1,
+    "review": 0,
+    "false_reject": 40,
+    "shift": 80,
+    "guarded_miss": 0,
+    "guarded_review": 80
+  },
+  "Angle": {
+    "n": 80,
+    "positive": 40,
+    "ap": 0.9301499461327762,
+    "miss": 8,
+    "review": 6,
+    "false_reject": 1,
+    "shift": 80,
+    "guarded_miss": 0,
+    "guarded_review": 80
+  },
+  "JPEG": {
+    "n": 80,
+    "positive": 40,
+    "ap": 0.7562324455486851,
+    "miss": 30,
+    "review": 1,
+    "false_reject": 0,
+    "shift": 62,
+    "guarded_miss": 8,
+    "guarded_review": 63
+  },
+  "KSDD1": {
+    "n": 399,
+    "positive": 52,
+    "ap": 0.1398975143306397,
+    "miss": 0,
+    "review": 0,
+    "false_reject": 347,
+    "shift": 399,
+    "guarded_miss": 0,
+    "guarded_review": 399
+  }
+}
