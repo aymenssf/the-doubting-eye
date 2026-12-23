@@ -1,10 +1,16 @@
 """Blind, local, resumable annotation. Never load a model or expose source filenames."""
 
 import json
-import os
 import threading
+from html import escape
 from pathlib import Path
+from typing import Annotated
 
+import uvicorn
+from fastapi import Form, HTTPException
+from fastapi.responses import RedirectResponse
+
+from app.demo.pages import local_app, page, picture
 from app.vision.data import case_image, rows, save
 
 FILE = Path("data/annotations.json")
@@ -42,29 +48,42 @@ def submit(identifier, answer, reason, region):
         return current()
 
 
-def build():
-    os.environ["GRADIO_ANALYTICS_ENABLED"] = "False"
-    import gradio as gr
+app = local_app()
 
-    with gr.Blocks(title="The Doubting Eye · Annotation") as demo:
-        gr.Markdown("# The Doubting Eye  /  Revue à l’aveugle")
-        with gr.Row():
-            photo = gr.Image(label="Surface", interactive=False, height=670)
-            with gr.Column():
-                status = gr.Markdown()
-                gr.Markdown(
-                    "**PASS** · Surface lisible sans défaut visible.\n\n**FAIL** · Défaut visible.\n\n**REVIEW** · Qualité ou visibilité insuffisante pour trancher."
-                )
-                token = gr.State("")
-                verdict = gr.Radio(["PASS", "FAIL", "REVIEW"], label="Verdict")
-                why = gr.Textbox(label="Pourquoi ?", lines=3)
-                region = gr.Textbox(label="Zone concernée (facultatif)")
-                submit_btn = gr.Button("Enregistrer et continuer", variant="primary")
-        outputs = [photo, status, token, verdict, why, region]
-        demo.load(current, outputs=outputs)
-        submit_btn.click(submit, [token, verdict, why, region], outputs)
-    return demo
+
+@app.get("/")
+def home():
+    photo, status, identifier, *_ = current()
+    title = status.strip("*")
+    if photo is None:
+        return page(title, "<p>Toutes les décisions ont été enregistrées.</p>")
+    return page(
+        title,
+        f"""<section>{picture(photo, "Surface à examiner")}
+    <form method="post">
+    <input type="hidden" name="identifier" value="{escape(identifier)}">
+    <label><input type="radio" name="answer" value="PASS" required> PASS · Aucun défaut visible</label>
+    <label><input type="radio" name="answer" value="FAIL"> FAIL · Défaut visible</label>
+    <label><input type="radio" name="answer" value="REVIEW"> REVIEW · Visibilité insuffisante</label>
+    <label>Pourquoi ?<textarea name="reason" required rows="3" maxlength="1000"></textarea></label>
+    <label>Zone concernée (facultatif) <input name="region" maxlength="200"></label>
+    <button>Enregistrer et continuer</button></form></section>""",
+    )
+
+
+@app.post("/")
+def record(
+    identifier: Annotated[str, Form(min_length=1, max_length=64)],
+    answer: Annotated[str, Form()],
+    reason: Annotated[str, Form(max_length=1000)],
+    region: Annotated[str, Form(max_length=200)] = "",
+):
+    try:
+        submit(identifier, answer, reason, region)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return RedirectResponse("/", status_code=303)
 
 
 if __name__ == "__main__":
-    build().launch(server_name="127.0.0.1", server_port=7861, share=False)
+    uvicorn.run(app, host="127.0.0.1", port=7861)

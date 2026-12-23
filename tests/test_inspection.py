@@ -193,3 +193,48 @@ def test_hosted_receives_only_observations(monkeypatch):
     assert graph(empty, tools.hosted)["action"] == "stop"
     monkeypatch.delenv("LLM_API_KEY")
     assert graph(empty, tools.hosted)["error"] == "LLM_ERROR"
+
+
+def test_blind_form(tmp_path, monkeypatch):
+    monkeypatch.setattr(annotate, "FILE", tmp_path / "annotations.json")
+    monkeypatch.setattr(
+        annotate, "rows", lambda _: [dict(sha256="key", label=1, file="hidden.png")]
+    )
+    monkeypatch.setattr(annotate, "case_image", lambda _: IM)
+    client = TestClient(annotate.app)
+    response = client.get("/")
+    assert "hidden.png" not in response.text and "data:image/png" in response.text
+    data = dict(identifier="key", answer="FAIL", reason="scratch")
+    assert client.post("/", data=data, headers={"origin": "https://example.org"}).status_code == 403
+    assert "Terminé" in client.post("/", data=data).text
+    assert client.post("/", data=data).status_code == 422
+
+
+def test_demo_form(monkeypatch):
+    import httpx
+
+    from app.demo import main as demo
+
+    def serve(request):
+        if request.url.path == "/inspect":
+            return httpx.Response(
+                200,
+                json=dict(
+                    inspection_id="abc",
+                    decision="REVIEW",
+                    uncertainty=None,
+                    report="<script>test</script>",
+                    evidence=["/inspections/abc/input.png"],
+                ),
+            )
+        assert request.url.path == "/inspections/abc/input.png"
+        return httpx.Response(200, content=b"png")
+
+    client = TestClient(demo.app)
+    original = httpx.Client
+    monkeypatch.setattr(
+        demo.httpx, "Client", lambda **kw: original(transport=httpx.MockTransport(serve), **kw)
+    )
+    response = client.post("/", files={"file": ("x.png", b"png")})
+    assert response.status_code == 200
+    assert "<script>" not in response.text and "data:image/png" in response.text

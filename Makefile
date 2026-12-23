@@ -3,7 +3,6 @@ ENGINE?=int8
 STRATEGY?=fixed
 SPLIT?=val
 export ENGINE STRATEGY
-export GRADIO_ANALYTICS_ENABLED=False
 export MPLCONFIGDIR=$(CURDIR)/artifacts/mpl
 .PHONY: setup data train smoke export calibrate evaluate bench annotate test api mcp demo compare offline
 setup:
