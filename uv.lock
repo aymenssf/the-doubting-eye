@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.12.*"
 resolution-markers = [
     "sys_platform == 'win32'",
@@ -534,19 +534,6 @@ wheels = [
 ]
 
 [[package]]
-name = "importlib-metadata"
-version = "10.2.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "lazy-importer" },
-    { name = "zipp" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/a6/91/0ef39e4ef4407de276289a3759977ac3a8cc546f59c55d725750eae3f41b/importlib_metadata-10.2.0.tar.gz", hash = "sha256:9413a2029fd9ca5669d27f1386071bbfe3c7ebca0545692ec975088241fe1d79", size = 72457, upload-time = "2026-11-09T19:09:10.915Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/7f/61/0c0fae37eb561d8fddb788cbae0f227051628d70d67498a8a116c1f547d7/importlib_metadata-10.2.0-py3-none-any.whl", hash = "sha256:c7a4bf1c7479601f6b8e437cfc14f4f77028ba62a8f34ae95cd93d9774dfba51", size = 34109, upload-time = "2026-11-09T19:09:09.942Z" },
-]
-
-[[package]]
 name = "iniconfig"
 version = "2.3.1"
 source = { registry = "https://pypi.org/simple" }
@@ -773,15 +760,6 @@ wheels = [
 ]
 
 [[package]]
-name = "lazy-importer"
-version = "0.1.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/d9/23/d2c8308466a6831043ac3518e480c2e1a06b21a13e0a8f6542ab29cf592a/lazy_importer-0.1.0.tar.gz", hash = "sha256:b2e296716ce015c0cd80e57b940e52727c5b934b34b8656d5ce06bdd0ee5fbdd", size = 84008, upload-time = "2026-10-20T00:36:58.369Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/0a/28/7ded071d0975dcc6d5d106ffbf7b3ca420f7caa3b8a235fa604b6e37032a/lazy_importer-0.1.0-py3-none-any.whl", hash = "sha256:bd93fab7bef18e842eea02b839410954d37889140dc64ca4d9680aec6880c739", size = 12580, upload-time = "2026-10-20T00:36:57.176Z" },
-]
-
-[[package]]
 name = "markupsafe"
 version = "3.0.4"
 source = { registry = "https://pypi.org/simple" }
@@ -892,7 +870,7 @@ wheels = [
 
 [[package]]
 name = "mlflow-skinny"
-version = "3.18.1"
+version = "3.19.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -902,7 +880,6 @@ dependencies = [
     { name = "databricks-sdk" },
     { name = "fastapi" },
     { name = "gitpython" },
-    { name = "importlib-metadata" },
     { name = "opentelemetry-api" },
     { name = "opentelemetry-proto" },
     { name = "opentelemetry-sdk" },
@@ -918,9 +895,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "uvicorn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d2/fa/761aa0dceb22977e1dce0a665c6272dfbe4e6a671263a1038a0862fa2026/mlflow_skinny-3.18.1.tar.gz", hash = "sha256:41165c6d2c631931928f36b696a9ce784de499c17c381b0ee1fde9db7fec957a", size = 3766832, upload-time = "2026-12-09T05:32:45.383Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d2/02/372e72ff86215286f2ff9405b84d73a974e771273a824ef262c38dfbd574/mlflow_skinny-3.19.0.tar.gz", hash = "sha256:50f6fbe95475e5acf617c4bb87950300e827872f1391acc644c743fa60fcd939", size = 3969912, upload-time = "2026-12-21T05:21:44.747Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/84/ea/f389bae06b36119c61ed63ae14eb5d515dedd955d54412d39aa89bdefce6/mlflow_skinny-3.18.1-py3-none-any.whl", hash = "sha256:a1ee1382a4e49b032f3df6dda4ac7f858482df7eab845b081bcdb371d50c61bd", size = 4438753, upload-time = "2026-12-09T05:32:43.29Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/44/8cae03e5094c3cd9647fdbfb58f00dd0bfd5bc48f5ea3ab1fbfe4768b7b6/mlflow_skinny-3.19.0-py3-none-any.whl", hash = "sha256:6c4995a16fabb466c76af5d2343f2b79719e352ce708fadff3f4d9066f012c70", size = 4661121, upload-time = "2026-12-21T05:21:42.584Z" },
 ]
 
 [[package]]
@@ -1760,7 +1737,7 @@ requires-dist = [
     { name = "langgraph", specifier = ">=1,<2" },
     { name = "matplotlib", specifier = ">=3.9" },
     { name = "mcp", specifier = ">=1.12,<2" },
-    { name = "mlflow-skinny", specifier = ">=3,<4" },
+    { name = "mlflow-skinny", specifier = ">=3.19.0,<4" },
     { name = "numpy", specifier = ">=1.26,<2.4" },
     { name = "onnx", specifier = ">=1.22,<1.25" },
     { name = "onnxruntime", specifier = ">=1.20,<1.25" },
@@ -2001,15 +1978,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/b1/89/3214e23cf0318a400a158fd5731a4773709bc083385404e4d4f86cb800e6/xxhash-4.1.0-pp312-pypy312_pp80-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:13447184b2366346fcb26efc0b1cebd385c7bf32bbcb40dd3b4c7de96f856b27", size = 42692, upload-time = "2026-11-09T13:49:10.455Z" },
     { url = "https://files.pythonhosted.org/packages/1e/aa/0dbefd42116b6bd2fc96cbcf7836ff6d4241b1fead407ced196a5cb9b7a8/xxhash-4.1.0-pp312-pypy312_pp80-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:149940775d6a279baed5d90f1166a6c549443a3d4e922b3d6ded8bc6f491aae1", size = 47870, upload-time = "2026-11-09T13:47:28.986Z" },
     { url = "https://files.pythonhosted.org/packages/7b/85/97067532c82bee004bad078f5537a70de8ebc2b0f72e5e32ed489d033e31/xxhash-4.1.0-pp312-pypy312_pp80-win_amd64.whl", hash = "sha256:9917577060294726864d10ad8953f797e0c5b601ce0d95c82eaeba57df8ddae9", size = 95367, upload-time = "2026-11-09T13:47:31.937Z" },
-]
-
-[[package]]
-name = "zipp"
-version = "4.1.2"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/18/05/ba1458dee0ac485b2a01071c1b88f5199fe878a485df482e10e1ef2205cc/zipp-4.1.2.tar.gz", hash = "sha256:cf474b90b07ea932637e17c6b9479de2b2882900b0d311bdaf4f5c000a15a97f", size = 27864, upload-time = "2026-10-21T18:57:04.743Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b8/44/7bd2007260da11cccca29ba2d4c345f1287aa663db38ee7cefeabf6386a5/zipp-4.1.2-py3-none-any.whl", hash = "sha256:b30cb6cd253122169c47de245ca24a86bac2a5d3802ba15bf7ba6414eb9e144d", size = 10581, upload-time = "2026-10-21T18:57:03.79Z" },
 ]
 
 [[package]]
